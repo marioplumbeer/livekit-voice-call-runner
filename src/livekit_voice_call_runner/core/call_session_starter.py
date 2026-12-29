@@ -67,7 +67,6 @@ class CallSessionStarter:
     ) -> None:
         logger_extra = {"room_name": call_room.name}
         self._logger.info("Starting call session.", extra=logger_extra)
-        call_agent.set_room(call_room)
         self._session = self._create_session()
         await self._session.start(
             room=call_room,
